@@ -1,0 +1,126 @@
+/**
+ * Maxcode_Popup — habillage de la popup.
+ * Tout passe par des propriétés personnalisées : un thème les redéfinit sur :root sans toucher à ce fichier.
+ *   --mxc-popup-bg, --mxc-popup-color, --mxc-popup-radius, --mxc-popup-accent, --mxc-popup-accent-contrast,
+ *   --mxc-popup-overlay (appliquée par la règle ::backdrop ci-dessous, qui ne lit pas les variables de :root partout).
+ * Le contenu (titre, texte, boutons) vient du bloc CMS : les classes .mxc-popup__title, __text, __btn en sont le gabarit.
+ */
+.mxc-popup {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: var(--mxc-popup-width, 520px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mxc-popup-radius, 16px);
+    background: var(--mxc-popup-bg, #fff);
+    color: var(--mxc-popup-color, #12161c);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+    overflow: visible;
+    font: inherit;
+}
+
+.mxc-popup::backdrop {
+    background: rgba(6, 38, 77, .6);
+}
+
+.mxc-popup__body {
+    box-sizing: border-box;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    padding: 40px 32px 32px;
+    overflow-y: auto;
+    border-radius: inherit;
+}
+
+.mxc-popup__title {
+    margin: 0 0 12px;
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: inherit;
+}
+
+.mxc-popup__text {
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.mxc-popup__btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--mxc-popup-accent, #0b3a70);
+    color: var(--mxc-popup-accent-contrast, #fff);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mxc-popup__btn:hover {
+    filter: brightness(1.08);
+}
+
+.mxc-popup__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .07);
+    color: inherit;
+    cursor: pointer;
+}
+
+.mxc-popup__close::before,
+.mxc-popup__close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    margin: -1px 0 0 -9px;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.mxc-popup__close::after {
+    transform: rotate(-45deg);
+}
+
+.mxc-popup__close:hover {
+    background: rgba(0, 0, 0, .14);
+}
+
+.mxc-popup__btn:focus-visible,
+.mxc-popup__close:focus-visible {
+    outline: 3px solid var(--mxc-popup-focus, #0b3a70);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mxc-popup[open] {
+        animation: mxc-popup-in .25s ease-out;
+    }
+
+    .mxc-popup[open]::backdrop {
+        animation: mxc-popup-fade .25s ease-out;
+    }
+}
+
+@keyframes mxc-popup-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes mxc-popup-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

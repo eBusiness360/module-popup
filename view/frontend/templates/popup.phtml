@@ -1,0 +1,110 @@
+<?php
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_Popup
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+use Maxcode\Popup\ViewModel\Popup;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var SecureHtmlRenderer $secureRenderer */
+/** @var Popup $viewModel */
+$viewModel = $block->getData('view_model');
+$contenu = $viewModel->getContentHtml();
+if ($contenu === '') {
+    return;
+}
+$config = $viewModel->getConfig();
+?>
+<?php /* Le contenu reste dans un <template> : il n'est ni affiché, ni indexé comme texte de page, et ses images ne se chargent qu'à l'ouverture. */ ?>
+<template id="mxc-popup-tpl"
+          data-campaign="<?= $escaper->escapeHtmlAttr($config->getCampaign()) ?>"
+          data-delay="<?= $config->getDelay() ?>"
+          data-days="<?= $config->getRememberDays() ?>"
+          data-label="<?= $escaper->escapeHtmlAttr(__('Information')) ?>"
+          data-close="<?= $escaper->escapeHtmlAttr(__('Close')) ?>"
+          data-wait="<?= $escaper->escapeHtmlAttr($config->getWaitSelector()) ?>"
+          data-width="<?= $config->getMaxWidth() ?>"><?= /* @noEscape */ $contenu ?></template>
+<?php
+$script = <<<'JS'
+(function () {
+    var tpl = document.getElementById('mxc-popup-tpl');
+    if (!tpl || !tpl.content || typeof HTMLDialogElement === 'undefined') { return; }
+
+    var name = 'mxc_popup_' + tpl.getAttribute('data-campaign');
+    var days = parseInt(tpl.getAttribute('data-days'), 10) || 0;
+    var delay = parseInt(tpl.getAttribute('data-delay'), 10) || 0;
+    /* ?mxc-popup=preview : affiche la popup à chaque chargement, sans lire ni écrire le cookie (pour la relire après modification). */
+    var preview = /[?&]mxc-popup=preview(&|$)/.test(window.location.search);
+    var seen = document.cookie.split('; ').some(function (c) { return c.indexOf(name + '=') === 0; });
+    var robot = /bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(navigator.userAgent);
+    if (!preview && (seen || robot)) { return; }
+
+    function remember() {
+        if (preview) { return; }
+        document.cookie = name + '=1; path=/' + (days > 0 ? '; max-age=' + (days * 86400) : '')
+            + '; SameSite=Lax' + (window.location.protocol === 'https:' ? '; Secure' : '');
+    }
+
+    function open() {
+        if (document.getElementById('mxc-popup') || document.querySelector('dialog[open]')) { return; }
+
+        var dialog = document.createElement('dialog');
+        dialog.id = 'mxc-popup';
+        dialog.className = 'mxc-popup';
+        dialog.setAttribute('aria-label', tpl.getAttribute('data-label'));
+        dialog.style.setProperty('--mxc-popup-width', tpl.getAttribute('data-width') + 'px');
+
+        var body = document.createElement('div');
+        body.className = 'mxc-popup__body';
+        body.appendChild(tpl.content.cloneNode(true));
+
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'mxc-popup__close';
+        close.setAttribute('aria-label', tpl.getAttribute('data-close'));
+        close.setAttribute('data-mxc-popup-close', '');
+
+        dialog.appendChild(body);
+        dialog.appendChild(close);
+        /* Clic sur le fond (la boîte n'a pas de marge propre : seul le fond renvoie la boîte comme cible) ou sur un élément data-mxc-popup-close. */
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog || (event.target.closest && event.target.closest('[data-mxc-popup-close]'))) {
+                dialog.close();
+            }
+        });
+        dialog.addEventListener('close', function () { dialog.remove(); });
+
+        document.body.appendChild(dialog);
+        remember();
+        dialog.showModal();
+    }
+
+    /* Si un sélecteur d'attente est réglé (bandeau de cookies), on n'ouvre qu'une fois l'élément disparu : une boîte modale
+       le rendrait inutilisable. On relit toutes les demi-secondes, pendant 10 minutes au plus. */
+    var wait = tpl.getAttribute('data-wait');
+    function blocked() {
+        if (!wait) { return false; }
+        try {
+            var el = document.querySelector(wait);
+            return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+        } catch (e) { return false; }
+    }
+    var tries = 0;
+    function attempt() {
+        if (blocked() && tries++ < 1200) { window.setTimeout(attempt, 500); return; }
+        open();
+    }
+
+    window.setTimeout(attempt, delay * 1000);
+})();
+JS;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $script, false) ?>

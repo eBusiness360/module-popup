@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- Onglet « Maxcode » commun aux modules Maxcode : la même déclaration est fusionnée avec celle des autres. -->
+        <tab id="maxcode" translate="label" sortOrder="400">
+            <label>Maxcode</label>
+        </tab>
+        <section id="maxcode_popup" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Popup</label>
+            <tab>maxcode</tab>
+            <resource>Maxcode_Popup::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Welcome popup</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable the popup</label>
+                    <comment>Shown once to each visitor, on the page where they arrive. Not shown in the cart and the checkout.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="block_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>CMS block identifier</label>
+                    <comment>The content of the popup is the CMS block with this identifier (Content > Blocks), for the current store view. Create one block per store view, with the same identifier. Add data-mxc-popup-close to a button or a link to make it close the popup.</comment>
+                </field>
+                <field id="campaign" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Campaign name</label>
+                    <comment>Change it (for example 2) to show the popup again to visitors who have already closed it. Letters, digits, dash and underscore.</comment>
+                    <validate>validate-code</validate>
+                </field>
+                <field id="delay" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Delay before opening (seconds)</label>
+                    <comment>0 = as soon as the page is ready.</comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+                <field id="remember_days" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Do not show again for (days)</label>
+                    <comment>0 = until the browser is closed. The choice is kept in a cookie named mxc_popup_ followed by the campaign name; it holds no personal data.</comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+                <field id="wait_selector" translate="label comment" type="text" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Wait for this element to disappear (CSS selector)</label>
+                    <comment>Optional. While an element matching this selector is visible (for example a cookie banner), the popup waits instead of opening: a modal popup would make the banner unusable. Leave empty to open after the delay whatever is on the page.</comment>
+                </field>
+                <field id="max_width" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Maximum width (pixels)</label>
+                    <comment>On small screens the popup always keeps a margin on both sides.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <maxcode_popup>
+            <general>
+                <enabled>0</enabled>
+                <block_id>maxcode_popup</block_id>
+                <campaign>1</campaign>
+                <delay>3</delay>
+                <remember_days>365</remember_days>
+                <wait_selector></wait_selector>
+                <max_width>520</max_width>
+            </general>
+        </maxcode_popup>
+    </default>
+</config>

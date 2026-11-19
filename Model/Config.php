@@ -1,0 +1,74 @@
+<?php
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_Popup
+ */
+declare(strict_types=1);
+
+namespace Maxcode\Popup\Model;
+
+use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Model\ScopeInterface;
+
+/**
+ * Lecture des réglages Stores > Configuration > Maxcode > Popup, à la portée de la vue de magasin courante.
+ */
+class Config
+{
+    private const PATH = 'maxcode_popup/general/';
+
+    public function __construct(private readonly ScopeConfigInterface $scopeConfig)
+    {
+    }
+
+    public function isEnabled(): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::PATH . 'enabled', ScopeInterface::SCOPE_STORE);
+    }
+
+    public function getBlockIdentifier(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::PATH . 'block_id', ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Nom de campagne nettoyé : il entre dans le nom du cookie, donc uniquement des caractères sûrs.
+     */
+    public function getCampaign(): string
+    {
+        $campagne = preg_replace(
+            '/[^A-Za-z0-9_-]/',
+            '',
+            (string) $this->scopeConfig->getValue(self::PATH . 'campaign', ScopeInterface::SCOPE_STORE)
+        );
+
+        return $campagne !== '' && $campagne !== null ? $campagne : '1';
+    }
+
+    public function getDelay(): int
+    {
+        return max(0, (int) $this->scopeConfig->getValue(self::PATH . 'delay', ScopeInterface::SCOPE_STORE));
+    }
+
+    public function getRememberDays(): int
+    {
+        return max(0, (int) $this->scopeConfig->getValue(self::PATH . 'remember_days', ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Sélecteur CSS d'un élément (bandeau de cookies…) qui doit avoir disparu avant l'ouverture. Vide : pas d'attente.
+     */
+    public function getWaitSelector(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::PATH . 'wait_selector', ScopeInterface::SCOPE_STORE));
+    }
+
+    public function getMaxWidth(): int
+    {
+        $largeur = (int) $this->scopeConfig->getValue(self::PATH . 'max_width', ScopeInterface::SCOPE_STORE);
+
+        return $largeur > 0 ? $largeur : 520;
+    }
+}
