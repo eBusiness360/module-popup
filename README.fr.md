@@ -53,6 +53,8 @@ plus récent.
 | Réglage | Effet |
 |---|---|
 | Activer la popup | active ou coupe la popup |
+| Afficher à partir du | début facultatif, `AAAA-MM-JJ` ou `AAAA-MM-JJ HH:MM`, à l'heure de la boutique |
+| Afficher jusqu'au | fin facultative, même format, par exemple `2026-12-18 12:00` ; une date sans heure inclut toute la journée |
 | Identifiant du bloc CMS | le bloc affiché, `maxcode_popup` par défaut |
 | Nom de la campagne | le changer réaffiche la popup à tout le monde |
 | Délai avant l'ouverture (secondes) | 3 par défaut, 0 = dès que la page est prête |
@@ -80,6 +82,11 @@ Votre thème peut redéfinir ces propriétés sur `:root` : `--mxc-popup-bg`, `-
 `.mxc-popup::backdrop`.
 
 ## À savoir
+
+- **Les dates de début et de fin fonctionnent avec le cache de page complète et Varnish.** Le navigateur vérifie aussi
+  les dates : une page mise en cache avant le début ou la fin ouvre ou masque quand même la popup à la bonne heure. Après
+  la fin, la popup disparaît de la page dès que le cache est renouvelé. `?mxc-popup=preview` ignore les dates, pour
+  relire une popup à l'avance.
 
 - Google pénalise les fenêtres qui masquent le contenu dès l'arrivée depuis une recherche, surtout sur mobile.
   Gardez un message court, un délai de quelques secondes et une fermeture évidente.

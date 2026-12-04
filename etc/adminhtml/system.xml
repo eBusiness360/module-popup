@@ -16,6 +16,16 @@
                     <comment>Shown once to each visitor, on the page where they arrive. Not shown in the cart and the checkout.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
+                <field id="start_date" translate="label comment" type="text" sortOrder="12" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show from</label>
+                    <comment>Optional. YYYY-MM-DD or YYYY-MM-DD HH:MM, store time zone (General > Locale Options). Empty = right away. A date without time starts at 00:00.</comment>
+                    <backend_model>Maxcode\Popup\Model\Config\Backend\DateTime</backend_model>
+                </field>
+                <field id="end_date" translate="label comment" type="text" sortOrder="14" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show until</label>
+                    <comment>Optional. YYYY-MM-DD or YYYY-MM-DD HH:MM, store time zone. Empty = no end. The popup stops at this time, for example 2026-12-18 12:00. A date without time includes the whole day.</comment>
+                    <backend_model>Maxcode\Popup\Model\Config\Backend\DateTime</backend_model>
+                </field>
                 <field id="block_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>CMS block identifier</label>
                     <comment>The content of the popup is the CMS block with this identifier (Content > Blocks), for the current store view. Create one block per store view, with the same identifier. Add data-mxc-popup-close to a button or a link to make it close the popup.</comment>

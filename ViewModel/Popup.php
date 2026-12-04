@@ -25,6 +25,27 @@ class Popup implements ArgumentInterface
     ) {
     }
 
+    /**
+     * Début de la période en millisecondes Unix pour le script (0 = pas de limite). Le contrôle se fait aussi dans le
+     * navigateur, car la page peut sortir d'un cache (page complète, Varnish) bien après sa génération.
+     */
+    public function getStartMs(): int
+    {
+        $debut = $this->config->getStart();
+
+        return $debut !== null ? $debut->getTimestamp() * 1000 : 0;
+    }
+
+    /**
+     * Fin de la période en millisecondes Unix pour le script (0 = pas de limite).
+     */
+    public function getEndMs(): int
+    {
+        $fin = $this->config->getEnd();
+
+        return $fin !== null ? $fin->getTimestamp() * 1000 : 0;
+    }
+
     public function getConfig(): Config
     {
         return $this->config;
@@ -38,6 +59,12 @@ class Popup implements ArgumentInterface
     {
         $identifiant = $this->config->getBlockIdentifier();
         if (!$this->config->isEnabled() || $identifiant === '') {
+            return '';
+        }
+        /* Période terminée : plus rien dans la page. Avant le début, le contenu est rendu quand même (la page peut rester en
+           cache jusqu'à l'heure de début) et c'est le script qui attend la date. */
+        $fin = $this->config->getEnd();
+        if ($fin !== null && time() >= $fin->getTimestamp()) {
             return '';
         }
 

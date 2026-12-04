@@ -3,6 +3,16 @@
 Toutes les évolutions notables du module sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.0] - 2026-12-04 — Dates de début et de fin
+
+### Ajouté
+- **Période d'affichage** : réglages « Afficher à partir du » et « Afficher jusqu'au » (par vue de magasin), au format
+  `AAAA-MM-JJ` ou `AAAA-MM-JJ HH:MM`, à l'heure du fuseau de la boutique. Une date de fin sans heure inclut toute la journée.
+  Une date mal formée ou impossible est refusée à l'enregistrement.
+- Les dates sont aussi vérifiées par le script : une page servie par le cache de page complète ou Varnish respecte
+  l'heure de début et de fin. Après la fin, le contenu n'est plus rendu dans la page. L'aperçu `?mxc-popup=preview` ignore
+  les dates.
+
 ## [1.0.3] — 2026-11-20
 
 ### Modifié

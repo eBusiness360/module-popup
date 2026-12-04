@@ -4,6 +4,8 @@
         <maxcode_popup>
             <general>
                 <enabled>0</enabled>
+                <start_date></start_date>
+                <end_date></end_date>
                 <block_id>maxcode_popup</block_id>
                 <campaign>1</campaign>
                 <delay>3</delay>

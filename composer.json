@@ -3,7 +3,7 @@
     "description": "EN: Editable welcome popup for Magento 2 - shown once to each new visitor, content managed in a CMS block per store view, no third-party dependency. FR : Popup d'accueil editable pour Magento 2 - affichee une seule fois a chaque nouveau visiteur, contenu gere dans un bloc CMS par vue de magasin, sans dependance externe.",
     "type": "magento2-module",
     "license": "proprietary",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "require": {
         "php": ">=8.2",
         "magento/framework": "*",

@@ -31,7 +31,9 @@ $config = $viewModel->getConfig();
           data-label="<?= $escaper->escapeHtmlAttr(__('Information')) ?>"
           data-close="<?= $escaper->escapeHtmlAttr(__('Close')) ?>"
           data-wait="<?= $escaper->escapeHtmlAttr($config->getWaitSelector()) ?>"
-          data-width="<?= $config->getMaxWidth() ?>"><?= /* @noEscape */ $contenu ?></template>
+          data-width="<?= $config->getMaxWidth() ?>"
+          data-start="<?= $viewModel->getStartMs() ?>"
+          data-end="<?= $viewModel->getEndMs() ?>"><?= /* @noEscape */ $contenu ?></template>
 <?php
 $script = <<<'JS'
 (function () {
@@ -46,6 +48,12 @@ $script = <<<'JS'
     var seen = document.cookie.split('; ').some(function (c) { return c.indexOf(name + '=') === 0; });
     var robot = /bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(navigator.userAgent);
     if (!preview && (seen || robot)) { return; }
+    /* Période d'affichage (instants en millisecondes, 0 = pas de limite) : vérifiée aussi ici, car la page peut venir d'un
+       cache généré avant le début ou avant la fin. L'aperçu ?mxc-popup=preview passe outre, pour relire la popup à l'avance. */
+    var start = parseInt(tpl.getAttribute('data-start'), 10) || 0;
+    var end = parseInt(tpl.getAttribute('data-end'), 10) || 0;
+    var now = Date.now();
+    if (!preview && ((start && now < start) || (end && now >= end))) { return; }
 
     function remember() {
         if (preview) { return; }

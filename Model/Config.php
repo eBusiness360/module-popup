@@ -9,8 +9,12 @@ declare(strict_types=1);
 
 namespace Maxcode\Popup\Model;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Store\Model\ScopeInterface;
+use Maxcode\Popup\Model\Config\Backend\DateTime as DateBackend;
 
 /**
  * Lecture des réglages Stores > Configuration > Maxcode > Popup, à la portée de la vue de magasin courante.
@@ -19,8 +23,10 @@ class Config
 {
     private const PATH = 'maxcode_popup/general/';
 
-    public function __construct(private readonly ScopeConfigInterface $scopeConfig)
-    {
+    public function __construct(
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly TimezoneInterface $timezone
+    ) {
     }
 
     public function isEnabled(): bool
@@ -70,5 +76,42 @@ class Config
         $largeur = (int) $this->scopeConfig->getValue(self::PATH . 'max_width', ScopeInterface::SCOPE_STORE);
 
         return $largeur > 0 ? $largeur : 520;
+    }
+
+    /**
+     * Début de la période d'affichage, à l'heure de la boutique. Null : pas de date de début.
+     * Une date sans heure commence à 00:00.
+     */
+    public function getStart(): ?DateTimeImmutable
+    {
+        return $this->readDate('start_date', false);
+    }
+
+    /**
+     * Fin de la période d'affichage (exclue), à l'heure de la boutique. Null : pas de date de fin.
+     * Une date sans heure couvre toute la journée : la popup s'arrête le lendemain à 00:00.
+     */
+    public function getEnd(): ?DateTimeImmutable
+    {
+        return $this->readDate('end_date', true);
+    }
+
+    private function readDate(string $champ, bool $finDeJournee): ?DateTimeImmutable
+    {
+        $valeur = trim((string) $this->scopeConfig->getValue(self::PATH . $champ, ScopeInterface::SCOPE_STORE));
+        if ($valeur === '' || !preg_match(DateBackend::PATTERN, $valeur, $m)) {
+            return null;
+        }
+        $fuseau = new DateTimeZone($this->timezone->getConfigTimezone(ScopeInterface::SCOPE_STORE) ?: 'UTC');
+        $date = DateTimeImmutable::createFromFormat(
+            '!Y-m-d H:i',
+            sprintf('%s-%s-%s %s:%s', $m[1], $m[2], $m[3], $m[4] ?? '00', $m[5] ?? '00'),
+            $fuseau
+        );
+        if ($date === false) {
+            return null;
+        }
+
+        return ($finDeJournee && !isset($m[4])) ? $date->modify('+1 day') : $date;
     }
 }

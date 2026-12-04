@@ -52,6 +52,8 @@ The module has no database schema. Requirements: Magento Open Source or Adobe Co
 | Setting | Role |
 |---|---|
 | Enable the popup | turns the popup on or off |
+| Show from | optional start, `YYYY-MM-DD` or `YYYY-MM-DD HH:MM`, store time zone |
+| Show until | optional end, same format, for example `2026-12-18 12:00`; a date without time includes the whole day |
 | CMS block identifier | the block shown, `maxcode_popup` by default |
 | Campaign name | change it to show the popup again to everyone |
 | Delay before opening (seconds) | 3 by default, 0 = as soon as the page is ready |
@@ -79,6 +81,10 @@ Your theme can redefine these properties on `:root`: `--mxc-popup-bg`, `--mxc-po
 `.mxc-popup::backdrop`.
 
 ## Good to know
+
+- **Start and end dates work with full-page cache and Varnish.** The browser also checks the dates, so a page cached
+  before the start or the end still opens or hides the popup at the right time. After the end, the popup is no longer
+  in the page once the cache is refreshed. `?mxc-popup=preview` ignores the dates, to proofread a popup in advance.
 
 - Google penalizes windows that hide the content as soon as a visitor arrives from a search, especially on mobile.
   Keep the message short, wait a few seconds and make the close button obvious.

@@ -17,3 +17,8 @@
 "On small screens the popup always keeps a margin on both sides.","Sur petit écran, la popup garde toujours une marge de chaque côté."
 "Information","Information"
 "Close","Fermer"
+"Show from","Afficher à partir du"
+"Optional. YYYY-MM-DD or YYYY-MM-DD HH:MM, store time zone (General > Locale Options). Empty = right away. A date without time starts at 00:00.","Facultatif. AAAA-MM-JJ ou AAAA-MM-JJ HH:MM, à l'heure du fuseau de la boutique (Général > Options locales). Vide = tout de suite. Une date sans heure commence à 00:00."
+"Show until","Afficher jusqu'au"
+"Optional. YYYY-MM-DD or YYYY-MM-DD HH:MM, store time zone. Empty = no end. The popup stops at this time, for example 2026-12-18 12:00. A date without time includes the whole day.","Facultatif. AAAA-MM-JJ ou AAAA-MM-JJ HH:MM, à l'heure du fuseau de la boutique. Vide = pas de fin. La popup s'arrête à cette heure, par exemple 2026-12-18 12:00. Une date sans heure inclut toute la journée."
+"Popup: ""%1"" is not a valid date. Use YYYY-MM-DD or YYYY-MM-DD HH:MM, for example 2026-12-18 12:00.","Popup : « %1 » n'est pas une date valide. Utilisez AAAA-MM-JJ ou AAAA-MM-JJ HH:MM, par exemple 2026-12-18 12:00."
