@@ -3,7 +3,7 @@
     <system>
         <!-- Onglet « Maxcode » commun aux modules Maxcode : la même déclaration est fusionnée avec celle des autres. -->
         <tab id="maxcode" translate="label" sortOrder="400">
-            <label>Maxcode</label>
+            <label>Maxcode by eBusiness360.fr</label>
         </tab>
         <section id="maxcode_popup" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>Popup</label>
