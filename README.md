@@ -35,7 +35,7 @@
 ## Installation
 
 ```bash
-composer require maxcode/module-popup
+composer require "maxcode/module-popup:*"
 bin/magento module:enable Maxcode_Popup
 bin/magento setup:upgrade
 bin/magento cache:flush
