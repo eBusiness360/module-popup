@@ -35,11 +35,18 @@
 ## Installation
 
 ```bash
+bin/magento maintenance:enable
 composer require "maxcode/module-popup:*"
-bin/magento module:enable Maxcode_Popup
 bin/magento setup:upgrade
+bin/magento setup:di:compile
+bin/magento setup:static-content:deploy fr_FR en_US
 bin/magento cache:flush
+bin/magento maintenance:disable
 ```
+
+- **Mise à jour** : les mêmes commandes, avec `composer update "maxcode/*"` à la place de la ligne `composer require`.
+- Remplacez `fr_FR en_US` par les langues de votre boutique et de son administration.
+- Mode développeur : sautez `setup:di:compile` et `setup:static-content:deploy`.
 
 Le module n'a pas de schéma de base de données. Prérequis : Magento Open Source ou Adobe Commerce 2.4.x, PHP 8.2 ou
 plus récent.
