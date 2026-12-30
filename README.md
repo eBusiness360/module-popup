@@ -54,7 +54,7 @@ The module has no database schema. Requirements: Magento Open Source or Adobe Co
 
 1. **Content > Blocks**: create one block per store view, all with **the same identifier** (default
    `maxcode_popup`), each assigned to its own store view only.
-2. **Stores > Configuration > Maxcode > Popup**, at the scope you want (default, website or store view):
+2. **Stores > Configuration > Maxcode by eBusiness360.fr > Popup**, at the scope you want (default, website or store view):
 
 | Setting | Role |
 |---|---|

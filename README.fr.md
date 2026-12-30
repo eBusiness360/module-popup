@@ -55,7 +55,7 @@ plus récent.
 
 1. **Contenu > Blocs** : créez un bloc par vue de magasin, tous avec **le même identifiant** (par défaut
    `maxcode_popup`), chacun rattaché à sa seule vue.
-2. **Stores > Configuration > Maxcode > Popup**, à la portée voulue (défaut, site web ou vue de magasin) :
+2. **Stores > Configuration > Maxcode by eBusiness360.fr > Popup**, à la portée voulue (défaut, site web ou vue de magasin) :
 
 | Réglage | Effet |
 |---|---|
